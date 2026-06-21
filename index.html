@@ -1,0 +1,583 @@
+<!doctype html>
+
+<html lang="en" class="h-full">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Happy Birthday Asawari 🌻</title>
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body class="h-full font-poppins">
+
+
+
+  <!-- GLOBAL SITE BACKGROUND -->
+
+  <div id="site-background" class="site-background" aria-hidden="true">
+
+    <img src="assets/backgrounds/main-background.jpg" alt="" loading="eager" onerror="this.style.display='none'">
+
+  </div>
+
+
+
+  <!-- FLOATING HEARTS -->
+
+  <div id="floating-hearts" class="floating-hearts" aria-hidden="true"></div>
+
+
+
+  <!-- LOADING SCREEN -->
+
+  <div id="loading-screen" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity 0.8s ease;">
+
+    <img src="images/gifs/loading.gif" alt="cute cat" style="width:120px;height:120px;border-radius:28px;margin-bottom:24px;" loading="lazy" onerror="this.src='https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif'">
+
+    <p class="font-handwritten subtitle" style="font-size:22px;margin-bottom:20px;">Loading something special...</p>
+
+    <div class="loading-bar">
+
+      <div class="loading-bar-inner"></div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- BACKGROUND MUSIC -->
+
+  <audio id="bg-music" preload="auto" loop>
+
+    <source src="assets/music/background-music.mp3" type="audio/mpeg">
+
+  </audio>
+
+  <button id="music-toggle" class="music-toggle" type="button" aria-label="Toggle background music" title="Toggle music">🎵</button>
+
+
+
+  <!-- PETALS CONTAINER -->
+
+  <div id="petals-container" style="position:fixed;inset:0;pointer-events:none;z-index:1;"></div>
+
+
+
+  <!-- CELEBRATION & CURSOR EFFECTS -->
+
+  <div id="celebration-shower" class="celebration-shower" aria-hidden="true"></div>
+
+  <audio id="celebration-sound" preload="auto">
+
+    <source src="assets/sounds/celebration.mp3" type="audio/mpeg">
+
+  </audio>
+
+  <canvas id="cursor-trail" class="cursor-trail" aria-hidden="true"></canvas>
+
+
+
+  <!-- PAGE 0: WELCOME -->
+
+  <div class="page page-theme" id="page-0">
+
+    <div class="page-content fade-in-up" style="max-width:600px;">
+
+      <div class="flex flex-col md:flex-row items-center gap-6 w-full">
+
+        <div class="polaroid" style="flex-shrink:0;">
+
+          <img src="images/main/asawari-main.jpg" alt="Asawari" class="polaroid-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+
+          <div style="width:160px;height:200px;background:linear-gradient(180deg,#FDF4F6,#FCEEF2);border-radius:28px;display:none;align-items:center;justify-content:center;">
+
+            <span style="font-size:60px;">🌻</span>
+
+          </div>
+
+          <div class="polaroid-caption">
+
+            <span class="polaroid-caption-icon">🌻</span>
+
+            <span class="polaroid-caption-text font-handwritten">Sunshine</span>
+
+          </div>
+
+        </div>
+
+        <div style="text-align:center;" class="md:text-left">
+
+          <h1 class="font-playfair heading" style="font-size:clamp(32px,6vw,52px);line-height:1.2;">Happy Birthday<br><span class="accent-name" id="name-display">Asawari</span> 🌻</h1>
+
+          <p class="body-text" style="margin-top:12px;font-size:15px;">Today is your day to shine.<br><br><em class="font-handwritten subtitle" style="font-size:18px;">Like sunflowers turn to the sun,<br>my thoughts somehow turn to you.</em></p>
+
+          <div class="welcome-teddy-wrap">
+            <img src="images/gifs/welcome-bear.gif" alt="" class="welcome-teddy-gif" onerror="this.parentNode.style.display='none';" loading="lazy">
+          </div>
+
+          <button class="btn-sunflower" style="margin-top:24px;" onclick="openSurprise()">Open Your Surprise ✨</button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- PAGE 1: CAKE -->
+
+  <div class="page page-theme" id="page-1">
+
+    <div class="page-frame cloud-card has-teddy-bg" style="position: relative; overflow: hidden;">
+
+      <div class="themed-card-bg"><img src="images/letter/letter-bg.jpg" alt=""></div>
+
+      <div class="themed-card-content" style="display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;width:100%; position: relative; z-index: 2;">
+
+        <h2 class="font-playfair heading" style="font-size:26px;">Make a Wish 🎂</h2>
+
+        <p class="subtitle" style="font-size:14px;">Tap the candle to blow it out</p>
+
+        <div id="cake-container" class="cake-container" style="position:relative;width:240px;height:280px;display:flex;align-items:center;justify-content:center;">
+
+          <div id="cake-glow" class="cake-glow" aria-hidden="true"></div>
+
+          <div style="width:160px;height:120px;background:linear-gradient(180deg,#FDF4F6,#FCEEF2);border-radius:20px 20px 12px 12px;position:relative;box-shadow:var(--shadow-inner);margin-top:40px;border:1px solid rgba(255,110,169,0.15);">
+
+            <div style="position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-size:18px;" class="font-handwritten heading">Happy B'day!</div>
+
+          </div>
+
+          <div id="candle" style="position:absolute;top:20px;left:50%;transform:translateX(-50%);cursor:pointer;text-align:center;width:40px;">
+
+            <div id="flame" class="candle-flame" style="font-size:28px;display:flex;align-items:center;justify-content:center;height:40px;">🔥</div>
+
+            <div style="width:8px;height:40px;background:linear-gradient(180deg,#FCEEF2,#fff);border-radius:4px;margin:0 auto;"></div>
+
+          </div>
+
+        </div>
+
+        <p id="cake-instruction" class="subtitle body-text" style="font-size:14px;">Tap the candle to blow it out 🌬️</p>
+
+        <button id="cake-btn" class="btn-sunflower" style="display:none;" onclick="goToPage(2)">Cut The Cake 🍰</button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- PAGE 2: PHOTO FLIP -->
+
+  <div class="page page-theme" id="page-2">
+
+    <div class="page-content" style="max-width:500px;">
+
+      <h2 class="font-playfair heading" style="font-size:26px;">✨ A Special Wish For You</h2>
+
+      <p class="subtitle" style="font-size:13px;">Tap the card to flip ✨</p>
+
+      <div id="flip-card" onclick="flipCard()">
+
+        <div id="flip-inner">
+
+          <div class="flip-face flip-face-front">
+
+            <img id="flip-photo" src="images/memories/memory-1.jpg" alt="Memory" class="flip-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+
+            <span style="font-size:80px;display:none;">🌻</span>
+
+          </div>
+
+          <div class="flip-face flip-face-back has-teddy-bg" style="position: relative; overflow: hidden;">
+
+            <div class="themed-card-bg"><img src="images/letter/letter-bg.jpg" alt=""></div>
+
+            <div class="themed-card-content" style="position: relative; z-index: 2; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+
+              <div class="inner-message">
+
+                <p id="flip-quote" class="font-handwritten body-text" style="font-size:22px;"></p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="progress-dots" id="flip-dots"></div>
+
+      <button id="flip-next-btn" class="btn-sunflower" style="display:none;" onclick="goToPage(3)">Continue →</button>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- PAGE 3: SUNFLOWER PETALS -->
+
+  <div class="page page-theme" id="page-3">
+
+    <div class="page-content" style="max-width:500px;">
+
+      <h2 class="font-playfair heading" style="font-size:26px;">Why You Are So Special 🌻</h2>
+
+      <p class="subtitle" style="font-size:13px;">Turn the page for each wish</p>
+
+      <div class="cloud-card wish-book has-teddy-bg" style="position: relative; overflow: hidden;">
+
+        <div class="themed-card-bg"><img src="images/letter/letter-bg.jpg" alt=""></div>
+
+        <div class="themed-card-content" style="position: relative; z-index: 2; width: 100%;">
+
+          <div class="wish-book-stage">
+
+            <div class="wish-page-static">
+
+              <div class="inner-message">
+
+                <p id="petal-quote-under" class="font-handwritten body-text" style="font-size:20px;"></p>
+
+              </div>
+
+            </div>
+
+            <div id="wish-page-turn" class="wish-page-turn">
+
+              <div class="wish-page-face wish-page-front">
+
+                <div class="inner-message">
+
+                  <p id="petal-quote" class="font-handwritten body-text" style="font-size:20px;"></p>
+
+                </div>
+
+              </div>
+
+              <div class="wish-page-face wish-page-back" aria-hidden="true"></div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="progress-dots" id="petal-dots"></div>
+
+      <button id="petal-btn" class="btn-sunflower" onclick="nextPetal()">Next Petal 🌼</button>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- PAGE 5: BALLOON POP -->
+  <div class="page page-theme" id="page-5">
+    <div class="balloon-page-content">
+      <h2 class="font-playfair balloon-title">🎈 Pop all 4 balloons</h2>
+      <p class="font-poppins balloon-subtitle">"Each balloon is hiding a special word..."</p>
+
+      <div class="balloon-grid">
+
+        <!-- Balloon 0 · Mint Green → YOU -->
+        <div class="balloon-item" id="balloon-0" onclick="popBalloon(0)" role="button" aria-label="Pop balloon 1" tabindex="0">
+          <div class="balloon-wrap">
+            <img class="balloon-img" src="images/balloons/balloon-green.png" alt="Green Balloon" onerror="this.style.display='none'">
+            <div class="balloon-word">YOU</div>
+          </div>
+        </div>
+
+        <!-- Balloon 1 · Lavender → ARE -->
+        <div class="balloon-item" id="balloon-1" onclick="popBalloon(1)" role="button" aria-label="Pop balloon 2" tabindex="0">
+          <div class="balloon-wrap">
+            <img class="balloon-img" src="images/balloons/balloon-purple.png" alt="Purple Balloon" onerror="this.style.display='none'">
+            <div class="balloon-word">ARE</div>
+          </div>
+        </div>
+
+        <!-- Balloon 2 · Baby Pink → SO -->
+        <div class="balloon-item" id="balloon-2" onclick="popBalloon(2)" role="button" aria-label="Pop balloon 3" tabindex="0">
+          <div class="balloon-wrap">
+            <img class="balloon-img" src="images/balloons/balloon-pink.png" alt="Pink Balloon" onerror="this.style.display='none'">
+            <div class="balloon-word">SO</div>
+          </div>
+        </div>
+
+        <!-- Balloon 3 · Cream Gold → SPECIAL -->
+        <div class="balloon-item" id="balloon-3" onclick="popBalloon(3)" role="button" aria-label="Pop balloon 4" tabindex="0">
+          <div class="balloon-wrap">
+            <img class="balloon-img" src="images/balloons/balloon-peach.png" alt="Peach Balloon" onerror="this.style.display='none'">
+            <div class="balloon-word">SPECIAL</div>
+          </div>
+        </div>
+
+      </div><!-- /.balloon-grid -->
+
+      <div id="balloon-sentence" class="balloon-sentence font-playfair" style="display:none;">
+        ✨ YOU ARE SO SPECIAL 🌻 ✨
+      </div>
+
+      <button id="balloon-continue-btn" class="btn-sunflower" style="display:none;" onclick="goToPage(6)">
+        Continue Your Surprise →
+      </button>
+    </div>
+  </div>
+
+  <!-- PAGE 6: LETTER -->
+
+
+  <div class="page page-theme" id="page-6">
+
+    <div class="page-content letter-section">
+
+      <h2 class="font-playfair heading" style="font-size:26px;">A Letter</h2>
+
+      <p class="subtitle" style="font-size:14px;">Tap the heart</p>
+
+      <div id="envelope-wrap" onclick="openEnvelope()">
+
+        <div class="cloud-card envelope-card">
+
+          <div class="envelope-visual">
+
+            <div class="envelope">
+
+              <div class="envelope-body">
+
+                <div id="envelope-flap" class="envelope-flap"></div>
+
+                <div class="envelope-heart-btn">♡</div>
+
+              </div>
+
+            </div>
+
+            <span class="envelope-tap-label">Tap to open</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="soft-divider" aria-hidden="true">♥</div>
+
+      <div id="letter-content" class="cloud-card letter-card letter-fold has-teddy-bg" style="display:none; position: relative; overflow: hidden;">
+
+        <div class="themed-card-bg"><img src="images/letter/letter-bg.jpg" alt=""></div>
+
+        <div class="themed-card-content" style="position: relative; z-index: 2; width: 100%;">
+
+          <h3 class="font-playfair heading" style="font-size:22px;margin-bottom:4px;">For You ✨</h3>
+
+          <p class="subtitle" style="font-size:14px;margin-bottom:16px;">From my heart to yours</p>
+
+          <div class="inner-message">
+
+            <p class="font-handwritten letter-card-text body-text" style="font-size:18px;">Dear Asawari,<br><br>
+
+              On your birthday, I just want you to know — you make the world a little warmer, a little brighter, and a whole lot better just by being you.<br><br>
+
+              Here's to another year of your beautiful smile.
+
+              I just wanted you to know that you're genuinely special to me. 🌻</p>
+
+          </div>
+
+          <button id="letter-btn" class="btn-sunflower" style="display:none;margin-top:20px;" onclick="goToPage(7)">Continue →</button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- PAGE 7: BEFORE YOU GO -->
+
+  <div class="page page-theme" id="page-7">
+
+    <div class="page-frame cloud-card has-teddy-bg" style="position: relative; overflow: hidden;">
+      <div class="themed-card-bg"><img src="images/letter/letter-bg.jpg" alt=""></div>
+      <div class="themed-card-content" style="display:flex;flex-direction:column;align-items:center;gap:20px; position: relative; z-index: 2;">
+        <span style="font-size:50px;">🌻</span>
+        <h2 class="font-playfair heading" style="font-size:26px;">Before you go...</h2>
+        <div class="inner-message body-text" style="font-size:15px;">
+          You know how sunflowers always turn toward the sun?
+           That's what happens to me every time you walk. Perhaps I failed to express myself the way I wanted to, but my feelings were always genuine.If you'd like, I'd love to know what you think after all of this.
+        </div>
+        <button class="btn-sunflower" onclick="goToPage(8)">One More Thing 🌻</button>
+      </div>
+    </div>
+
+  </div>
+
+
+
+  <!-- PAGE 8: QUESTION -->
+
+  <div class="page page-theme" id="page-8">
+
+    <div class="page-content" style="max-width:400px;">
+
+      <img src="images/gifs/question.gif" alt="" class="question-gif" loading="lazy" onerror="this.style.display='none'">
+
+      <div class="cloud-card has-teddy-bg" style="position: relative; overflow: hidden;">
+        <div class="themed-card-bg"><img src="images/letter/letter-bg.jpg" alt=""></div>
+        <div class="themed-card-content" style="position: relative; z-index: 2; width: 100%;">
+          <h2 class="font-playfair heading" style="font-size:22px;margin-bottom:8px;"> Ek Quick Question 🌻</h2>
+          <p class="subtitle" style="font-size:15px;margin-bottom:20px;">"Sooo... are you interested in a relationship now? 🌻🥺"</p>
+          <div class="inner-message" style="margin-bottom:20px;">
+            <p id="question-msg" class="font-handwritten accent-name" style="font-size:18px;min-height:28px;"></p>
+          </div>
+          <div style="display:flex;gap:16px;justify-content:center;position:relative;min-height:60px;">
+           <button id="yes-btn" class="yes-btn btn-sunflower" onclick="handleYes()">No</button>
+
+          <button class="btn-sunflower" onclick="handleNo()">yes 💛</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- PAGE 9: REACTION -->
+
+  <div class="page page-theme" id="page-9">
+
+    <div class="page-content">
+
+      <img src="images/gifs/celebration.gif" alt="celebration" class="question-gif" style="width:150px;height:150px;" loading="lazy" onerror="this.src='https://media.giphy.com/media/l0MYt5jPR6QX5APm0/giphy.gif'">
+
+      <h2 class="font-playfair heading" style="font-size:28px;">I knew it 😭🤧🌻</h2>
+
+      <button class="btn-sunflower" onclick="goToPage(10)">Read Final Letter 💌</button>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- PAGE 10: FINAL LETTER -->
+
+  <div class="page page-theme" id="page-10">
+
+    <div class="cloud-card has-teddy-bg" style="margin:20px;padding:28px 22px;max-width:440px;width:calc(100% - 40px);z-index:2;max-height:90%;overflow-y:auto; position: relative; overflow-x: hidden;">
+      <div class="themed-card-bg"><img src="images/letter/letter-bg.jpg" alt=""></div>
+      <div class="themed-card-content" style="position: relative; z-index: 2; width: 100%;">
+        <h3 class="font-playfair heading" style="font-size:22px;text-align:center;margin-bottom:4px;">Just For You ✨</h3>
+        <p class="subtitle" style="font-size:14px;text-align:center;margin-bottom:16px;">From my heart to yours</p>
+        <div class="inner-message">
+          <p class="font-poppins body-text" style="font-size:17px;text-align:center;"> Asawari,<br><br>
+           Well...I couldn't let this website end without one last thought.🌻<br><br>
+           I remember the famous "I'm not interested in relationships" speech. 😭<br><br>
+            And honestly, fair enough.<br><br>
+            But if that policy ever gets updated...🤧<br><br>
+            Do I need to submit a new application,<br><br>
+            or does my old one stay on file? 🌻😂<br><br>
+             💛🌻<br>
+            🌻</p>
+        </div>
+        <div style="text-align:center;margin-top:20px;">
+          <button class="btn-sunflower" onclick="goToPage(11)">Finish ✨</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Small decorative hearts GIF with floating animation -->
+    <img src="images/gifs/love-hearts.gif" alt="" class="letter-hearts-gif" onerror="this.style.display='none';" loading="lazy">
+
+  </div>
+
+
+
+  <!-- PAGE 11: FINAL -->
+
+  <div class="page page-theme" id="page-11">
+
+    <div class="page-frame cloud-card has-teddy-bg" style="position: relative; overflow: hidden;">
+
+      <!-- Confetti animation gif in background -->
+      <img src="images/gifs/confetti.gif" alt="" class="decor-gif absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none" style="z-index: 1;" onerror="this.style.display='none'">
+
+      <div class="themed-card-bg"><img src="images/letter/letter-bg.jpg" alt=""></div>
+
+      <div class="themed-card-content" style="display:flex;flex-direction:column;align-items:center;gap:20px; position: relative; z-index: 2;">
+
+        <!-- Birthday sticker in corner -->
+        <img src="images/stickers/birthday.png" alt="" class="sticker w-16 h-16" style="top: -24px; right: -24px; transform: rotate(15deg);" onerror="this.style.display='none'">
+        <!-- Cake sticker at bottom left -->
+        <img src="images/stickers/cake.png" alt="" class="sticker w-14 h-14" style="bottom: -20px; left: -20px; transform: rotate(-10deg);" onerror="this.style.display='none'">
+        <!-- Sparkles GIF floating near title -->
+        <img src="images/gifs/sparkles.gif" alt="" class="decor-gif w-10 h-10" style="top: -10px; left: -10px; opacity: 0.6;" onerror="this.style.display='none'">
+
+        <div style="font-size:60px;">🌻🎂🌻</div>
+
+        <h1 class="font-playfair heading" style="font-size:clamp(28px,6vw,42px);">Happy Birthday<br><span class="accent-name">Sunshine!</span> 🌻</h1>
+
+        <p class="body-text" style="font-size:15px;">
+
+Thank you for being the most beautiful sunflower in my garden of life. I hope this year brings you all the warmth and happiness you deserve.</p>
+
+        <button class="btn-sunflower" onclick="replay()">Replay</button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- BIRTHDAY SURPRISE OVERLAY -->
+  <div id="birthday-surprise-overlay" class="surprise-overlay">
+    <div class="surprise-overlay-content">
+      <img id="surprise-gif" src="images/gifs/birthday-surprise.gif" alt="Birthday Surprise" onerror="this.style.display='none';">
+      <h2 class="font-playfair surprise-text" style="font-size: clamp(24px, 5vw, 32px); color: var(--c-heading); font-weight: 700; margin: 10px 0;">🧸 If I could send one thing today,
+       <Br>it would be a hug</Br>  
+         as warm as this one. 💖🌻💖</h2>
+      <button class="btn-sunflower" onclick="closeSurpriseOverlayAndContinue()">Continue Your Surprise 🌻</button>
+    </div>
+    <!-- Soft sparkles and floating hearts inside the overlay -->
+    <div class="overlay-hearts" aria-hidden="true"></div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
+
+
